@@ -2,14 +2,47 @@
 
 **Deutsch** · [English](#english)
 
-Windows-Programm, das die Infotainment-Unit **MIB3 von LG („MOI3“, z. B. VW Golf 8)** auf dem PC nachbildet.
-Dabei läuft die **Original-Software der Unit**: die Bedienoberfläche (HMI) in einer Java-Laufzeit, die
+Windows-Programm, das die Infotainment-Unit **MIB3 von LG („MOI3“)** auf dem PC nachbildet – die Units von VW
+(z. B. Golf 8), Seat/Cupra und Škoda. Dabei läuft die **Original-Software der Unit**: die Bedienoberfläche (HMI) in einer Java-Laufzeit, die
 Unit-Programme (Software-Update „swup“, REM, Navigation) in einer virtuellen ARM-Maschine (QEMU).
 
 > **Es ist keine Software von Volkswagen oder LG enthalten.** Sie brauchen die Update-Datei Ihrer eigenen Unit
 > (z. B. `MOI3_EU_VW_R9890L …`). Der Simulator legt die Unit daraus an.
 
-**Stand:** Das erste Release (ZIP) ist in Vorbereitung.
+**Stand:** Beta – Download unter [Releases](https://github.com/n3oka/MIB3-Simulator/releases).
+
+## Unterstützte Firmware
+
+Nicht nur der Golf 8: Der Simulator nimmt die EU-Update-Dateien der LG-Units mit 8, 9,2 und 10 Zoll.
+
+| Anzeige | Marke | Update-Datei | Softwarestand | Geprüft mit |
+|---|---|---|---|---|
+| 10 Zoll | VW | `MOI3_EU_VW_R…` | 16xx–19xx | 1989 |
+| 10 Zoll | Seat, Cupra | `MOI3_EU_SE_R…` | 16xx–19xx | 1664, 1989 |
+| 10 Zoll | Škoda | `MOI3_EU_SK_R…` | 16xx–19xx | 1650, 1989 |
+| 8 und 9,2 Zoll | VW | `MOI3_EU_VW_R…` | 07xx–08xx | 0889 |
+| 8 und 9,2 Zoll | Seat, Cupra | `MOI3_EU_SE_R…` | 07xx–08xx | 0889 |
+
+Andere Stände dieser Reihen sollten ebenso laufen, sind aber nicht einzeln geprüft. Entwickelt wird der Simulator mit
+der VW-Software 1989; bei anderen Marken und Größen kann noch etwas fehlen – Rückmeldungen bitte unter
+[Issues](https://github.com/n3oka/MIB3-Simulator/issues).
+
+**Nicht unterstützt:** Facelift-Units (`MOI3GP_…`, Softwarestand 24xx–27xx) und MIB3-Units anderer Hersteller (Preh).
+
+### Tasten der Unit
+
+Manche Units haben echte Tasten am Bildschirm. Der Simulator zeigt sie unter dem Bild, wenn die Anzeige die Funktion
+nicht selbst bietet:
+
+| Unit | Tasten | Servicemodus (Engineering-Menü) |
+|---|---|---|
+| 10 Zoll VW, Seat, Cupra | keine – Home liegt auf der Anzeige | Home-Symbol 2 Sekunden halten |
+| 10 Zoll Škoda | Home, Menü, Set | Home- oder Menü-Taste 2 Sekunden halten |
+| 9,2 Zoll VW | Home, Menü | Menü-Taste 2 Sekunden halten |
+| 8 Zoll VW | Menü | Menü-Taste 2 Sekunden halten |
+| 8 und 9,2 Zoll Seat, Cupra | Menü – Home liegt auf der Anzeige | Menü-Taste 2 Sekunden halten |
+
+Set öffnet bei Škoda das Schnellmenü des Fahrzeugs, ein zweiter Druck schließt es wieder.
 
 ## Funktionen (Auswahl)
 
@@ -34,7 +67,9 @@ Unit-Programme (Software-Update „swup“, REM, Navigation) in einer virtuellen
 1. Unter **Releases** die ZIP-Datei herunterladen.
 2. In einen Ordner mit Schreibrechten entpacken (nicht nach `C:\Programme`).
 3. `MIB3 Simulator.exe` starten. Eigene Daten (Units, Profile, Protokolle) liegen im Unterordner `Daten`.
-4. **Update laden …** → Update-Datei Ihrer Unit wählen → die Unit wird angelegt.
+4. **Update laden …** → Update-Datei Ihrer Unit wählen → die Unit wird angelegt. Enthält die Datei mehrere HMI-Pakete,
+   fragt das Programm, welches die Unit bekommen soll: `WLarge` = 10 Zoll, `Large` = 9,2 Zoll, `Small` = 8 Zoll;
+   `EU` = Europa, `NAR` = Nordamerika.
 5. **Unit starten**.
 
 ## Hinweise
@@ -55,18 +90,51 @@ Die mitgelieferten Fremdkomponenten (Java, QEMU, Linux, 7-Zip, .NET) stehen unte
 <a name="english"></a>
 ## English
 
-Windows program that simulates the **LG-made MIB3 infotainment unit ("MOI3", e.g. VW Golf 8)** on a PC.
-It runs the **unit's original software**: the user interface (HMI) in a Java runtime, the unit programs
+Windows program that simulates the **LG-made MIB3 infotainment unit ("MOI3")** on a PC – the units of VW (e.g. Golf 8),
+Seat/Cupra and Škoda. It runs the **unit's original software**: the user interface (HMI) in a Java runtime, the unit programs
 (software update "swup", REM, navigation) in a virtual ARM machine (QEMU).
 
 > **No Volkswagen or LG software is included.** You need the update file of your own unit
 > (e.g. `MOI3_EU_VW_R9890L …`); the simulator creates the unit from it.
 
-**Status:** the first release (ZIP) is being prepared.
+**Status:** beta – download under [Releases](https://github.com/n3oka/MIB3-Simulator/releases).
+
+### Supported firmware
+
+Not only Golf 8: the simulator takes the European update files of the LG units with 8", 9.2" and 10" displays.
+
+| Display | Brand | Update file | Software version | Tested with |
+|---|---|---|---|---|
+| 10" | VW | `MOI3_EU_VW_R…` | 16xx–19xx | 1989 |
+| 10" | Seat, Cupra | `MOI3_EU_SE_R…` | 16xx–19xx | 1664, 1989 |
+| 10" | Škoda | `MOI3_EU_SK_R…` | 16xx–19xx | 1650, 1989 |
+| 8" and 9.2" | VW | `MOI3_EU_VW_R…` | 07xx–08xx | 0889 |
+| 8" and 9.2" | Seat, Cupra | `MOI3_EU_SE_R…` | 07xx–08xx | 0889 |
+
+Other versions of these series should work as well but have not been tested individually. The simulator is developed with
+VW software 1989; with other brands and sizes something may still be missing – please report it under
+[Issues](https://github.com/n3oka/MIB3-Simulator/issues).
+
+**Not supported:** facelift units (`MOI3GP_…`, software 24xx–27xx) and MIB3 units from other manufacturers (Preh).
+
+### Unit buttons
+
+Some units have physical buttons next to the screen. The simulator shows them below the picture where the display does
+not offer the function itself:
+
+| Unit | Buttons | Service mode (engineering menu) |
+|---|---|---|
+| 10" VW, Seat, Cupra | none – Home is on the display | hold the Home icon for 2 seconds |
+| 10" Škoda | Home, Menu, Set | hold the Home or Menu button for 2 seconds |
+| 9.2" VW | Home, Menu | hold the Menu button for 2 seconds |
+| 8" VW | Menu | hold the Menu button for 2 seconds |
+| 8" and 9.2" Seat, Cupra | Menu – Home is on the display | hold the Menu button for 2 seconds |
+
+On Škoda units, Set opens the vehicle shortcut menu; pressing it again closes the menu.
 
 ### Features (selection)
 
-- The unit's original HMI, operated with the mouse (touch, swipe, unit keys)
+- The unit's original HMI, operated with the mouse (touch, swipe, unit buttons)
 - Software updates as in the car: USB simulation (stick from a folder or a RAR archive), customer update, REM
   (download mode), navigation map update
 - Vehicle simulation: ignition (terminal 15), reverse gear, light sensor, standstill, control units,
@@ -87,8 +155,10 @@ It runs the **unit's original software**: the user interface (HMI) in a Java run
 1. Download the ZIP file from **Releases**.
 2. Unzip it into a folder you can write to (not into `C:\Program Files`).
 3. Start `MIB3 Simulator.exe`. Your data (units, profiles, logs) is stored in the subfolder `Daten`.
-4. **Update laden …** (load update) → choose your unit's update file → the unit is created.
-5. **Unit starten** (start unit).
+4. **Load update …** → choose your unit's update file → the unit is created. If the file contains several HMI packages,
+   the program asks which one the unit should get: `WLarge` = 10", `Large` = 9.2", `Small` = 8"; `EU` = Europe,
+   `NAR` = North America.
+5. **Start unit**.
 
 ### Notes
 
