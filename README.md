@@ -17,11 +17,13 @@ Nicht nur der Golf 8: Der Simulator nimmt die EU-Update-Dateien der LG-Units mit
 
 | Anzeige | Marke | Update-Datei | Softwarestand | Geprüft mit |
 |---|---|---|---|---|
-| 10 Zoll | VW | `MOI3_EU_VW_R…` | 16xx–19xx | 1989 |
+| 10 Zoll | VW | `MOI3_EU_VW_R…` | 16xx–19xx | 1664, 1989 |
 | 10 Zoll | Seat, Cupra | `MOI3_EU_SE_R…` | 16xx–19xx | 1664, 1989 |
 | 10 Zoll | Škoda | `MOI3_EU_SK_R…` | 16xx–19xx | 1650, 1989 |
 | 8 und 9,2 Zoll | VW | `MOI3_EU_VW_R…` | 07xx–08xx | 0889 |
 | 8 und 9,2 Zoll | Seat, Cupra | `MOI3_EU_SE_R…` | 07xx–08xx | 0889 |
+
+„Geprüft“ heißt: Unit aus der Update-Datei angelegt, gestartet und per Touch bedient (Homescreen, Apps, Wischen).
 
 Andere Stände dieser Reihen sollten ebenso laufen, sind aber nicht einzeln geprüft. Entwickelt wird der Simulator mit
 der VW-Software 1989; bei anderen Marken und Größen kann noch etwas fehlen – Rückmeldungen bitte unter
@@ -105,11 +107,13 @@ Not only Golf 8: the simulator takes the European update files of the LG units w
 
 | Display | Brand | Update file | Software version | Tested with |
 |---|---|---|---|---|
-| 10" | VW | `MOI3_EU_VW_R…` | 16xx–19xx | 1989 |
+| 10" | VW | `MOI3_EU_VW_R…` | 16xx–19xx | 1664, 1989 |
 | 10" | Seat, Cupra | `MOI3_EU_SE_R…` | 16xx–19xx | 1664, 1989 |
 | 10" | Škoda | `MOI3_EU_SK_R…` | 16xx–19xx | 1650, 1989 |
 | 8" and 9.2" | VW | `MOI3_EU_VW_R…` | 07xx–08xx | 0889 |
 | 8" and 9.2" | Seat, Cupra | `MOI3_EU_SE_R…` | 07xx–08xx | 0889 |
+
+“Tested” means: unit created from the update file, started and operated by touch (home screen, apps, swiping).
 
 Other versions of these series should work as well but have not been tested individually. The simulator is developed with
 VW software 1989; with other brands and sizes something may still be missing – please report it under
